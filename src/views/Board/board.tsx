@@ -13,7 +13,6 @@ import {
 } from '../../schema/queries'
 import {
     UPDATE_USER_REVISIT_COUNT,
-    INSERT_USER_ONE,
     INSERT_COMPONENT,
     INSERT_BULK_COMPONENTS,
     DELETE_COMPONENT_BY_ID,
@@ -51,7 +50,7 @@ import {
     selectPersistableComponents,
 } from '../../utils/boardSizeGuard'
 import { restoreImageAssets } from '../../utils/imageAssetStore'
-import { generateUUID, generateRandomUsernames } from '../../utils/misc'
+import { generateUUID } from '../../utils/misc'
 import { prefetchElementModule } from '../../elementModules'
 import {
     pollUntilElement,
@@ -225,8 +224,6 @@ const BoardViewPage: React.FC<BoardProps> = (props) => {
             error: updateUserRevisitError,
         },
     ] = useMutation(UPDATE_USER_REVISIT_COUNT)
-
-    const [insertUser] = useMutation(INSERT_USER_ONE)
 
     const [
         createBoard,
@@ -788,35 +785,14 @@ const BoardViewPage: React.FC<BoardProps> = (props) => {
         }
     }, [boardId])
 
-    // Update revisit count on every board open, persisted or local.
-    // A null payload means there's no revisit row for this userId — i.e.
-    // the user was never created in this DB. Self-heal by inserting the
-    // user with the known id; the `after_user_insert` Postgres trigger
-    // then creates the revisits row (count = 1) for this visit.
+    // Revisit tracking is best-effort and must never break board mount.
     useEffect(() => {
         if (!features.network) return
         const userId = cbStorage.getItem(USER_ID_KEY)
         if (!userId) return
-        // Capture the revisit moment client-side as an ISO 8601 string;
-        // Hasura coerces it into the timestamptz `last_visit` column for
-        // cohort analysis in the DB.
         updateUserRevisit({
             variables: { userId, lastVisit: new Date().toISOString() },
-        })
-            .then(({ data }) => {
-                if (data?.update_users_user_revisits_by_pk) return
-                const { nickname, firstName, lastName } =
-                    generateRandomUsernames()
-                return insertUser({
-                    variables: {
-                        object: { id: userId, nickname, firstName, lastName },
-                    },
-                })
-            })
-            .catch(() => {
-                // Non-blocking: revisit tracking is best-effort and must
-                // never break board mount (network/permission/conflict).
-            })
+        }).catch(() => {})
     }, [])
 
     // Track last opened board only once it's persisted

@@ -105,7 +105,6 @@ export function subscribeDotGridEnabled(fn: Listener): () => void {
 const DEFAULT_DRAG_SCANS_ENABLED = true
 
 let dragScansCached: boolean | null = null
-const dragScansListeners = new Set<Listener>()
 
 export function getDragScansEnabled(): boolean {
     if (dragScansCached === null) {
@@ -114,25 +113,6 @@ export function getDragScansEnabled(): boolean {
             stored === null ? DEFAULT_DRAG_SCANS_ENABLED : stored === 'true'
     }
     return dragScansCached
-}
-
-export function setDragScansEnabled(enabled: boolean): void {
-    dragScansCached = enabled
-    try {
-        cbStorage.setItem(DRAG_SCANS_ENABLED_KEY, String(enabled))
-    } catch {
-        // Persistence is best-effort; an in-memory toggle still works for the
-        // current session even if storage is full/blocked.
-    }
-    dragScansListeners.forEach((fn) => fn(enabled))
-}
-
-// Subscribe to live changes. Returns an unsubscribe fn.
-export function subscribeDragScansEnabled(fn: Listener): () => void {
-    dragScansListeners.add(fn)
-    return (): void => {
-        dragScansListeners.delete(fn)
-    }
 }
 
 // ── Viewport culling flag ─────────────────────────────────────────────────

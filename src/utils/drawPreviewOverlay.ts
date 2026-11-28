@@ -117,7 +117,3 @@ export function removeDrawPreview(): void {
         overlayEl = null
     }
 }
-
-export function hasDrawPreview(): boolean {
-    return overlayEl !== null
-}

@@ -21,26 +21,6 @@ import PolylineIcon from '../wireframeAssets/polyline.svg?react'
 
 type SvgComponent = FunctionComponent<SVGProps<SVGSVGElement>>
 
-export const color_blue = '#0052CC'
-export const color_teal = '#008DA6'
-export const color_green = '#006644'
-export const color_red = '#BF2600'
-export const color_slate = '#091E42'
-
-export const properties = {
-    colorBg: 'color_bg',
-    colorText: 'color_text',
-    colorIcon: 'color_icon',
-    fontSize: 'font_size',
-    fontWeight: 'font_weight',
-    alignment: 'alignment',
-    borderColor: 'border_color',
-    borderWidth: 'border_width',
-    borderStyle: 'border_style',
-    underline: 'underline',
-    opacity: 'opacity',
-} as const
-
 export const allColorShades: string[] = [
     '#FFFFFF',
     '#000000',

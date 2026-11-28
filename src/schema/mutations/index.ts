@@ -5,14 +5,10 @@ import type {
     UpdateComponentInfoMutationVariables,
     InsertComponentMutation,
     InsertComponentMutationVariables,
-    UpdateBoardComponentsMutation,
-    UpdateBoardComponentsMutationVariables,
     DeleteComponentByIdMutation,
     DeleteComponentByIdMutationVariables,
     InsertBulkComponentsMutation,
     InsertBulkComponentsMutationVariables,
-    InsertUserMutation,
-    InsertUserMutationVariables,
     CreateBoardMutation,
     CreateBoardMutationVariables,
     DeleteComponentsMutation,
@@ -52,20 +48,6 @@ export const INSERT_COMPONENT: TypedDocumentNode<
     }
 `
 
-export const UPDATE_BOARD_COMPONENTS: TypedDocumentNode<
-    UpdateBoardComponentsMutation,
-    UpdateBoardComponentsMutationVariables
-> = gql`
-    mutation updateBoardComponents($id: uuid = "", $components: jsonb = "") {
-        update_boards_board_by_pk(
-            pk_columns: { id: $id }
-            _set: { components: $components }
-        ) {
-            id
-        }
-    }
-`
-
 export const DELETE_COMPONENT_BY_ID: TypedDocumentNode<
     DeleteComponentByIdMutation,
     DeleteComponentByIdMutationVariables
@@ -91,18 +73,6 @@ export const INSERT_BULK_COMPONENTS: TypedDocumentNode<
                 componentType
                 id
             }
-        }
-    }
-`
-
-export const INSERT_USER_ONE: TypedDocumentNode<
-    InsertUserMutation,
-    InsertUserMutationVariables
-> = gql`
-    mutation insertUser($object: users_user_insert_input! = {}) {
-        user: insert_users_user_one(object: $object) {
-            id
-            firstName
         }
     }
 `

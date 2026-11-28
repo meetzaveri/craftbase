@@ -101,41 +101,6 @@ function makeHeadline(
     return rec
 }
 
-function makeRect(
-    boardId: string,
-    x: number,
-    y: number,
-    width: number,
-    height: number
-): ComponentRecord {
-    return {
-        id: generateUUID(),
-        componentType: 'rectangle',
-        x,
-        y,
-        x1: 0,
-        x2: 0,
-        y1: 0,
-        y2: 0,
-        width,
-        height,
-        fill: '#ffffff',
-        stroke: themeDefaultInk(),
-        linewidth: 2,
-        strokeType: 'solid',
-        radius: null,
-        iconStroke: null,
-        textColor: themeDefaultInk(),
-        boardId,
-        boardName: null,
-        metadata: welcomeMetadata(),
-        children: null,
-        isDummy: null,
-        updatedBy: null,
-        createdAt: null,
-    }
-}
-
 /**
  * A `rectangle` carrying inline text via metadata — read by canvasUtils
  * `applyShapeText` (gated on `hasText`). This is how the existing
@@ -386,13 +351,6 @@ const ENTRANCE_DURATION = 540
 /** ms offset between successive elements (the cascade). */
 const ENTRANCE_STAGGER = 85
 
-/** px each element drifts upward as it fades out. */
-const EXIT_LIFT = 16
-/** ms for a single element to fade from resting → gone. */
-const EXIT_DURATION = 360
-/** ms offset between successive elements on the way out. */
-const EXIT_STAGGER = 30
-
 /** ms beat before each headline line starts "writing". */
 const TYPE_START_DELAY = 220
 /** characters "written" per second. */
@@ -590,61 +548,4 @@ export function playWelcomeSketchEntrance(
         })
     }
     typeLine(0)
-}
-
-/**
- * Gently fade + lift the given welcome elements out of the scene, then invoke
- * `onComplete` once the last one finishes so the caller can sweep them from the
- * store. Supersedes any in-flight entrance on the same nodes. If nothing is
- * mounted, `onComplete` still fires (next tick) so the store sweep never stalls.
- *
- * Returns the total animation duration (ms) for callers that want to schedule
- * their own fallback.
- */
-export function playWelcomeSketchExit(
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    two: any,
-    ids: string[],
-    onComplete?: () => void
-): number {
-    const totalDuration =
-        EXIT_DURATION + Math.max(0, ids.length - 1) * EXIT_STAGGER
-
-    if (!two || ids.length === 0) {
-        if (onComplete) requestAnimationFrame(onComplete)
-        return totalDuration
-    }
-
-    let pending = 0
-    let done = false
-    const finishOnce = (): void => {
-        if (done) return
-        done = true
-        onComplete?.()
-    }
-
-    ids.forEach((id, index) => {
-        const el = two.scene.children.find(
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            (child: any) => child?.elementData?.id === id
-        )
-        if (!el) return
-        pending++
-        tweenNode(two, el, {
-            fromY: el.translation.y,
-            toY: el.translation.y - EXIT_LIFT,
-            fromOpacity: el.opacity ?? 1,
-            toOpacity: 0,
-            duration: EXIT_DURATION,
-            delay: index * EXIT_STAGGER,
-            onDone: () => {
-                pending--
-                if (pending === 0) finishOnce()
-            },
-        })
-    })
-
-    // Nothing was actually mounted — don't strand the caller's sweep.
-    if (pending === 0) requestAnimationFrame(finishOnce)
-    return totalDuration
 }

@@ -1,4 +1,3 @@
-export const offsetHeight = 0
 export const GROUP_COMPONENT = 'groupobject'
 
 // Local-mode-only image element. Its bytes live in IndexedDB (see
@@ -70,11 +69,6 @@ export const geoObjectTypes = {
 
 export type GeoObjectType = keyof typeof geoObjectTypes
 
-export const isGeoType = (type: string | null | undefined): boolean =>
-    type === geoObjectTypes.point ||
-    type === geoObjectTypes.area ||
-    type === geoObjectTypes.route
-
 // Standalone text element types: 'newText' (whiteboard) and 'geoText' (the
 // zoom-resistant map variant). They render identically and share every text
 // code path (properties toolbar, group apply, history revert, clipboard) — the
@@ -114,11 +108,6 @@ export const GEO_POINT_PLACE_MODE_KEY = 'craftbase_geo_point_place_mode'
 // out (0 = fully fixed on screen, 1 = scales with the world).
 export const DEFAULT_GEO_RESIST = 0.9
 export const DEFAULT_GEO_RING_RADIUS = 22
-
-// Default "pin" icon embedded inside a point. Consumers can override per-point
-// via metadata.svgIcon. currentColor lets the point recolor it to its stroke.
-export const DEFAULT_PIN_SVG =
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z" fill="currentColor"/></svg>'
 
 // Point categories. A point's `metadata.category` drives its look: a filled
 // rounded-square pin in `bg`, a white (or dark, for ghost) icon, and a hard
@@ -255,6 +244,7 @@ export const STORAGE_QUOTA_ERROR_NAME = 'QuotaExceededError'
 // used other names before are renamed on startup by
 // `src/utils/legacyStorageKeys.ts` — add an entry there when renaming one.
 export const USER_ID_KEY = 'craftbase_user_id'
+export const AUTH_TOKEN_KEY = 'craftbase_auth_token'
 export const THEME_KEY = 'craftbase_theme'
 export const ELEMENT_DEFAULTS_KEY = 'craftbase_element_defaults'
 export const SAVED_COLORS_KEY = 'craftbase_saved_colors'
