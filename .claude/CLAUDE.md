@@ -143,7 +143,7 @@ See detailed notes in `.claude/context/` for feature-specific implementation det
 ## Port connectors (connectable arrows)
 
 Connectors are `arrowLine` elements whose tail/head can dock onto a shape's
-edge **port**.
+edge **port**. curevedArrowLine is still not supported as connector.
 
 - **Port** — a connection point floated just outside each edge midpoint
   (n/e/s/w) of a port shape's selection box. Port shapes are `rectangle`,
