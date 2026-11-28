@@ -1,7 +1,4 @@
-import {
-    SHAPE_DEFAULT_STROKE,
-    DEFAULT_TEXT_FONT_FAMILY,
-} from '../constants/misc'
+import { DEFAULT_TEXT_FONT_FAMILY } from '../constants/misc'
 import { generateUUID } from './misc'
 import { themeDefaultInk } from './themeColorFlip'
 import { lineHeightFor, measureTextWidth, type FontSpec } from './textLayout'
@@ -45,13 +42,6 @@ interface MouseLikeEvent {
     clientY: number
 }
 
-interface ShapeStyleUpdate {
-    fill?: string
-    stroke?: string | null
-    linewidth?: number
-    opacity?: number
-}
-
 // Show or hide the endpoint circles on an arrowLine group.
 // children[1] and children[2] are the endpoint handle groups.
 export function setArrowEndpointsVisible(
@@ -88,17 +78,6 @@ export function clientToSurface(
     e: MouseLikeEvent
 ): { x: number; y: number } {
     return zui.clientToSurface(e.clientX, e.clientY)
-}
-
-// Apply visual style properties to a Two.js shape.
-export function applyShapeStyle(
-    shape: ShapeLike,
-    { fill, stroke, linewidth, opacity }: ShapeStyleUpdate = {}
-): void {
-    if (fill !== undefined) shape.fill = fill
-    if (stroke !== undefined) shape.stroke = stroke || SHAPE_DEFAULT_STROKE
-    if (linewidth !== undefined) shape.linewidth = linewidth
-    if (opacity !== undefined) shape.opacity = opacity
 }
 
 // Component-row shape passed into cloneElementData. Loose-but-honest mapping

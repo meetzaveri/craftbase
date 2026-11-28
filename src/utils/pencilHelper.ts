@@ -107,46 +107,6 @@ export function simplifyWithLinewidth(
 }
 
 /**
- * Groups consecutive points with similar linewidths into longer path segments.
- * Adjacent groups share an overlap point to prevent visual gaps.
- *
- * Returns array of point arrays, each representing one path segment.
- */
-export function mergeSegmentsByLinewidth(
-    points: PencilPoint[],
-    lwTolerance = 0.3
-): PencilPoint[][] {
-    if (points.length <= 1) return [points]
-
-    const segments: PencilPoint[][] = []
-    let currentSegment: PencilPoint[] = [points[0]!]
-
-    for (let i = 1; i < points.length; i++) {
-        const prevLw = currentSegment[currentSegment.length - 1]!.lw ?? 1
-        const currLw = points[i]!.lw ?? 1
-
-        if (
-            Math.abs(currLw - prevLw) / Math.max(prevLw, currLw) <=
-            lwTolerance
-        ) {
-            currentSegment.push(points[i]!)
-        } else {
-            segments.push(currentSegment)
-            currentSegment = [
-                currentSegment[currentSegment.length - 1]!,
-                points[i]!,
-            ]
-        }
-    }
-
-    if (currentSegment.length > 0) {
-        segments.push(currentSegment)
-    }
-
-    return segments
-}
-
-/**
  * Chaikin's corner-cutting smoothing. Each iteration replaces every interior
  * pair (P, Q) with two points at 1/4 and 3/4 along PQ. Endpoints are kept
  * exact. Result stays inside the original polygon — no overshoot — and gentle
@@ -178,13 +138,4 @@ export function chaikinSmooth(
         result = next
     }
     return result
-}
-
-/**
- * Computes the average linewidth for a segment of points.
- */
-export function averageLinewidth(points: PencilPoint[]): number {
-    if (points.length === 0) return 1
-    const sum = points.reduce((acc, p) => acc + (p.lw ?? 1), 0)
-    return sum / points.length
 }

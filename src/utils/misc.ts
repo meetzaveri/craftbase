@@ -10,9 +10,6 @@ export const isMac: boolean =
         (navigator as any).userAgentData?.platform || navigator.platform || ''
     )
 
-/** Display label for the primary shortcut modifier: '⌘' on mac, 'Ctrl' else. */
-export const PRIMARY_MOD_LABEL: string = isMac ? '⌘' : 'Ctrl'
-
 export function strokeTypeToDashes(strokeType: string | null | undefined): number[] {
     if (strokeType === 'dashed') return [8]
     if (strokeType === 'dotted') return [4]

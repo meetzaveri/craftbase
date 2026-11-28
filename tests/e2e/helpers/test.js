@@ -25,6 +25,13 @@ export const ANALYTICS_HOSTS = ['cloud.umami.is', 'gateway.umami.is']
 // playwright.config.js blocks the same hosts at the browser level as well.
 // That is the layer covering a spec that imports `test` straight from
 // @playwright/test and so never sees this fixture at all.
+// The app gets a session from craftbase-backend before it renders anything.
+// GraphQL is mocked per spec, so auth is mocked here too. Otherwise every page
+// load registers a real user and the suite needs the backend running. Matched
+// by path, since the backend host differs between local runs and CI.
+export const E2E_USER_ID = 'test-user-id'
+const AUTH_PATHS = ['/auth/session', '/auth/register']
+
 export const test = base.extend({
     context: async ({ context }, use) => {
         await context.addInitScript(() => {
@@ -35,6 +42,19 @@ export const test = base.extend({
         await context.route(
             (url) => ANALYTICS_HOSTS.includes(url.hostname),
             (route) => route.abort()
+        )
+        await context.route(
+            (url) => AUTH_PATHS.includes(url.pathname),
+            (route) =>
+                route.fulfill({
+                    status: 200,
+                    contentType: 'application/json',
+                    headers: { 'access-control-allow-origin': '*' },
+                    body: JSON.stringify({
+                        token: 'e2e-token',
+                        userId: E2E_USER_ID,
+                    }),
+                })
         )
         await use(context)
     },

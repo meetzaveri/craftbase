@@ -81,23 +81,3 @@ export function scheduleRender(two: Two, afterRender?: () => void): void {
         runCallbacks(current)
     })
 }
-
-/**
- * Render synchronously right now, flushing any batch queued for this frame.
- *
- * Use only where the very next statement must read post-render geometry
- * (getBoundingClientRect, worldMatrix). Interactive one-shot paths — a drag
- * tick, a resize handle — are fine to keep synchronous: they render once per
- * event, not once per element.
- */
-export function flushRender(two: Two): void {
-    if (!two) return
-
-    const entry = pending.get(two)
-    if (entry?.frame !== null && entry !== undefined) {
-        cancelAnimationFrame(entry.frame as number)
-        entry.frame = null
-    }
-    safeUpdate(two)
-    if (entry) runCallbacks(entry)
-}

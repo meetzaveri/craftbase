@@ -1,7 +1,8 @@
 import { test, expect } from './helpers/test.js'
 import { setupLocalBoard } from './helpers/index.js'
 
-const TOAST = '[role="status"]'
+// aria-live tells the toast apart from the loaders, which are role="status" too.
+const TOAST = '[role="status"][aria-live="polite"]'
 const THRESHOLD = 2000
 
 /**

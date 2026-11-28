@@ -86,16 +86,6 @@ async function hashBytes(buffer: ArrayBuffer): Promise<string> {
         .join('')
 }
 
-/** True when this browser can persist image assets (false in some private modes). */
-export async function isImageAssetStoreAvailable(): Promise<boolean> {
-    try {
-        await openDb()
-        return true
-    } catch {
-        return false
-    }
-}
-
 /**
  * Store a blob and return its content-hash id. Throws when IndexedDB is
  * unavailable or full.

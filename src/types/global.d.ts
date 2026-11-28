@@ -16,10 +16,3 @@ interface ImportMetaEnv {
 interface ImportMeta {
     readonly env: ImportMetaEnv
 }
-
-// `idx` ships without types in some versions. Minimal shim so callers don't
-// see implicit-any errors during migration; we can sharpen this later.
-declare module 'idx' {
-    function idx<T, R>(input: T, accessor: (input: T) => R): R | null | undefined
-    export default idx
-}

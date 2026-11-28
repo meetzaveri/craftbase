@@ -2766,11 +2766,6 @@ iconv-lite@^0.7.2:
   dependencies:
     safer-buffer ">= 2.1.2 < 3.0.0"
 
-idx@^3.0.3:
-  version "3.0.3"
-  resolved "https://registry.npmjs.org/idx/-/idx-3.0.3.tgz"
-  integrity sha512-7F1oRdvgqH1vpiQ/GI3xYuXKrsc6GsuH51c9CZOPyJOKMbD8R6bjp16/SpuvHi8N5QOzP6EuCUPFxBa/4A16fQ==
-
 ignore@^5.2.0:
   version "5.3.2"
   resolved "https://registry.yarnpkg.com/ignore/-/ignore-5.3.2.tgz#3cd40e729f3643fd87cb04e50bf0eb722bc596f5"
@@ -3507,7 +3502,7 @@ react-router-dom@^7.18.2:
   dependencies:
     react-router "7.18.2"
 
-react-router@7.18.2, react-router@^7.18.2:
+react-router@7.18.2:
   version "7.18.2"
   resolved "https://registry.yarnpkg.com/react-router/-/react-router-7.18.2.tgz#a76c46ce9e5edacd4f51289d5a71f71305db9152"
   integrity sha512-aUVMjFm3GAPTTZL7oYr5E7ETiqfQCHRLH+B+5afnICvf0r7kkK4eR6SMuwbSTJw/7t+12khT/Kahij49fqOCIg==

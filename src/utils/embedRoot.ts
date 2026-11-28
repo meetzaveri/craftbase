@@ -15,10 +15,6 @@ export function setEmbedRoot(el: HTMLElement | null): void {
     embedRoot = el
 }
 
-export function getEmbedRoot(): HTMLElement | null {
-    return embedRoot
-}
-
 /** Element carrying the `dark` class and the theme CSS variables. */
 export function getThemeRoot(): HTMLElement {
     return embedRoot ?? document.documentElement
