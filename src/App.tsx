@@ -1,17 +1,7 @@
 import React, { Component, useEffect, useState } from 'react'
 import { Routes, Route, BrowserRouter, useParams } from 'react-router-dom'
 
-import {
-    ApolloClient,
-    ApolloProvider,
-    InMemoryCache,
-    HttpLink,
-    split,
-    useMutation,
-} from '@apollo/client'
-import { setContext } from '@apollo/client/link/context'
-import { getMainDefinition } from '@apollo/client/utilities'
-import { WebSocketLink } from '@apollo/client/link/ws'
+import { ApolloProvider } from '@apollo/client'
 
 import BoardViewContainer from './views/Board'
 import HomePageViewContainer from './views/Home'
@@ -21,120 +11,33 @@ import EmbeddableViewContainer from './views/Embeddable'
 import CraftbaseLoader from './components/common/craftbaseLoader'
 
 import routes from './routes'
-import { INSERT_USER_ONE } from './schema/mutations'
-import { generateRandomUsernames } from './utils/misc'
+import { createApolloClient } from './utils/apolloClient'
+import { ensureSession } from './utils/auth'
 
 import './App.css'
 
 import './common.css'
-import { USER_ID_KEY } from './constants/misc'
 
-function getApolloClient() {
-    // console.log('access_token in client', accessToken)
-    // const httpLink = new HttpLink({
-    //     uri: import.meta.env.VITE_GRAPHQL_ENDPOINT,
-    //     headers: {
-    //         authorization: `Bearer ${accessToken}`,
-    //         'content-type': 'application/json',
-    //     },
-    // })
-    const httpLink = new HttpLink({
-        uri: import.meta.env.VITE_GRAPHQL_ENDPOINT,
-        headers: {
-            // authorization: `Bearer ${accessToken}`,
-            'content-type': 'application/json',
-            'x-hasura-admin-secret': import.meta.env.VITE_HASURA_ADMIN_SECRET,
-        },
-    })
-
-    const wsLink = new WebSocketLink({
-        uri: import.meta.env.VITE_WS_GRAPHQL_ENDPOINT,
-
-        options: {
-            reconnect: true,
-            connectionParams: () => {
-                const userId = localStorage.getItem(USER_ID_KEY)
-                return {
-                    headers: {
-                        'content-type': 'application/json',
-                        'x-hasura-admin-secret': import.meta.env
-                            .VITE_HASURA_ADMIN_SECRET,
-                        'x-hasura-role': 'user',
-                        ...(userId ? { 'x-hasura-user-id': userId } : {}),
-                    },
-                }
-            },
-        },
-    })
-
-    const authLink = setContext((operation, { headers }) => {
-        const userId = localStorage.getItem(USER_ID_KEY)
-        const isUserInsert = operation.operationName === 'insertUser'
-
-        if (!userId && !isUserInsert) {
-            console.error(
-                '[Apollo] x-hasura-user-id is missing for operation:',
-                operation.operationName
-            )
-        }
-
-        return {
-            headers: {
-                ...headers,
-                'x-hasura-role': 'user',
-                ...(userId ? { 'x-hasura-user-id': userId } : {}),
-            },
-        }
-    })
-
-    // The split function takes three parameters:
-    //
-    // * A function that's called for each operation to execute
-    // * The Link to use for an operation if the function returns a "truthy" value
-    // * The Link to use for an operation if the function returns a "falsy" value
-    const splitLink = split(
-        ({ query }) => {
-            const definition = getMainDefinition(query)
-            return (
-                definition.kind === 'OperationDefinition' &&
-                definition.operation === 'subscription'
-            )
-        },
-        wsLink,
-        authLink.concat(httpLink)
-    )
-
-    const client = new ApolloClient({
-        link: splitLink,
-        cache: new InMemoryCache(),
-    })
-    return client
-}
-
-const apolloClient = getApolloClient()
+const apolloClient = createApolloClient()
 
 function AppInit({ children }: { children: React.ReactNode }) {
-    const [userReady, setUserReady] = useState(
-        () => !!localStorage.getItem(USER_ID_KEY)
-    )
-    const [insertUser] = useMutation(INSERT_USER_ONE)
+    const [ready, setReady] = useState(false)
+    const [error, setError] = useState(false)
 
     useEffect(() => {
-        if (!userReady) {
-            const { nickname, firstName, lastName } = generateRandomUsernames()
-            insertUser({
-                variables: { object: { nickname, firstName, lastName } },
-            }).then(({ data }) => {
-                if (data?.user?.id) {
-                    localStorage.setItem(USER_ID_KEY, data.user.id)
-                    setUserReady(true)
-                }
-            })
-        }
+        ensureSession()
+            .then(() => setReady(true))
+            .catch(() => setError(true))
     }, [])
 
-    if (!userReady) return <CraftbaseLoader />
-
+    if (error) {
+        return (
+            <div className="flex h-screen items-center justify-center p-6 text-center text-gray-700">
+                Could not connect. Please refresh.
+            </div>
+        )
+    }
+    if (!ready) return <CraftbaseLoader />
     return <>{children}</>
 }
 

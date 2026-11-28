@@ -48,10 +48,18 @@ const bannedInRuntime = [
     'VITE_HASURA',
     'VITE_GRAPHQL',
     'VITE_SENTRY',
+    'VITE_AUTH',
+    '/auth/session',
+    '/auth/register',
     'localhost:8080',
+    'localhost:4000',
 ]
 // Secret values: checked in every file, sourcemaps included.
 const banned = []
+// Local dev URLs are not secrets, and dependency sources in sourcemaps quote
+// them in doc comments (Apollo uses localhost:4000). Runtime files only.
+const isLocalUrl = (value) =>
+    /^\w+:\/\/(localhost|127\.0\.0\.1)[:/]/.test(value)
 // Every non-trivial value from local .env files is banned too.
 for (const envFile of [
     '.env',
@@ -65,7 +73,9 @@ for (const envFile of [
         const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/)
         if (!m) continue
         const value = m[2].replace(/^['"]|['"]$/g, '')
-        if (value.length >= 8) banned.push(value)
+        if (value.length < 8) continue
+        if (isLocalUrl(value)) bannedInRuntime.push(value)
+        else banned.push(value)
     }
 }
 

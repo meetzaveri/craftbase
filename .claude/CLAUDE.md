@@ -9,11 +9,11 @@
 
 # General guidelines
 
-For example:
-
 - Only use absolute positioning when necessary. Opt for responsive and well structured layouts that use flexbox and grid by default
 - Refactor code as you go to keep code clean
 - Keep file sizes small and put helper functions and components in their own files.
+- If you are changing DB table schema/ column types or such types in /schema folder like component or legend preset, always confirm with the actual developer/user before making any change.
+- If you are stuck in making architecture decision or code configuration changes, please push back and ask me.
 
 # Craftbase as an npm package (`<Craftbase />`)
 
@@ -351,7 +351,7 @@ edge **port**.
   the bound shape moves/resizes.
 - **The `restackPorts` event** — the generic "re-glue these ports" command:
   `window.dispatchEvent(new CustomEvent('restackPorts', { detail: { ports:
-  [{shapeId, edge}] } }))`. The listener in `newCanvas` polls for the shape
+[{shapeId, edge}] } }))`. The listener in `newCanvas` polls for the shape
   (fresh mounts) then runs `restackPortConnectors`, which re-anchors every
   docked endpoint to the shape's current edge and reassigns fan indices
   (persisted with `skipHistory`). Dispatched by: `useComponentHistory`

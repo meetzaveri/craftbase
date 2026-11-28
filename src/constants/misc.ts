@@ -255,6 +255,7 @@ export const STORAGE_QUOTA_ERROR_NAME = 'QuotaExceededError'
 // used other names before are renamed on startup by
 // `src/utils/legacyStorageKeys.ts` — add an entry there when renaming one.
 export const USER_ID_KEY = 'craftbase_user_id'
+export const AUTH_TOKEN_KEY = 'craftbase_auth_token'
 export const THEME_KEY = 'craftbase_theme'
 export const ELEMENT_DEFAULTS_KEY = 'craftbase_element_defaults'
 export const SAVED_COLORS_KEY = 'craftbase_saved_colors'

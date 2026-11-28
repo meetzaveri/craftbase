@@ -60,7 +60,6 @@ import {
     isCurvedPathType,
     type CurvedPathType,
     USER_ID_KEY,
-    TABS_OPEN_KEY_PREFIX,
 } from './constants/misc'
 import { createEraserTrail } from './utils/eraserTrail'
 import Spinner from './components/common/spinner'
@@ -5103,28 +5102,6 @@ const Canvas: React.FC<CanvasProps> = (props) => {
             ty: two.scene.translation.y,
         })
 
-        const boardId = props.boardId
-        const tabsOpen = cbStorage.getItem(`${TABS_OPEN_KEY_PREFIX}${boardId}`)
-        if (tabsOpen == null) {
-            cbStorage.setItem(`${TABS_OPEN_KEY_PREFIX}${boardId}`, '1')
-        } else {
-            cbStorage.setItem(
-                `${TABS_OPEN_KEY_PREFIX}${boardId}`,
-                String(parseInt(tabsOpen) + 1)
-            )
-        }
-
-        const onUnload = function () {
-            const newTabCount = cbStorage.getItem(`${TABS_OPEN_KEY_PREFIX}${boardId}`)
-            if (newTabCount !== null) {
-                cbStorage.setItem(
-                    `${TABS_OPEN_KEY_PREFIX}${boardId}`,
-                    String(Number(newTabCount) - 1)
-                )
-            }
-        }
-        window.addEventListener('unload', onUnload)
-
         // Two.js `fullscreen: true` mutates document.body inline styles
         // (overflow:hidden, position:fixed, margin/padding/inset:0) and binds
         // a window 'resize' listener — none of which it auto-reverts. Without
@@ -5138,7 +5115,6 @@ const Canvas: React.FC<CanvasProps> = (props) => {
             zui_instance?.disposeEraserTrail?.()
             zui_instance?.disposeWindowListeners?.()
             zui_instance?.disposeSelection?.()
-            window.removeEventListener('unload', onUnload)
             resizeObserver?.disconnect()
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
             const fit = (two as any).fit

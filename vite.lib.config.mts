@@ -47,7 +47,7 @@ export default defineConfig({
         'import.meta.env.VITE_GRAPHQL_ERROR_POLICY': 'undefined',
         'import.meta.env.VITE_GRAPHQL_ENDPOINT': 'undefined',
         'import.meta.env.VITE_WS_GRAPHQL_ENDPOINT': 'undefined',
-        'import.meta.env.VITE_HASURA_ADMIN_SECRET': 'undefined',
+        'import.meta.env.VITE_AUTH_ENDPOINT': 'undefined',
         'import.meta.env.VITE_SENTRY_DSN': 'undefined',
     },
     envPrefix: '__CRAFTBASE_LIB_NO_ENV__',
