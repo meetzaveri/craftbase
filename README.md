@@ -2,31 +2,43 @@
 
 [![npm version](https://img.shields.io/npm/v/craftbase)](https://www.npmjs.com/package/craftbase)
 
-Craftbase is a minimal online whiteboard. You open it and start drawing. There is no signup and no setup.
+Craftbase is a minimal online whiteboard. You open it and start drawing instantly. There is no signup and no setup required.
 
 **Try it:** [craftbase.org](https://craftbase.org)
 
 ![Craftbase demo](./src/assets/craftbase-demo.gif)
 
-## What it is
 
-I wanted a whiteboard that opens straight onto a blank canvas. Most tools ask you to sign in, pick a template or learn the toolbar first. Craftbase doesn't. You land on the canvas and draw.
+## History and motivation
 
-Below is what you can do on a board:
+I released the first alpha of Craftbase in 2022. You can see the [LinkedIn post](https://lnkd.in/p/dewZWSsY) from back then.
 
-- Draw rectangles, circles and diamonds
-- Sketch freehand with the pencil and erase with the rubber
-- Connect shapes with arrows. An arrow can dock onto the edge of a shape and stays attached when you move it.
-- Add text anywhere, or inside a shape
-- Add images (local boards only for now)
-- Change stroke, fill, line width, dash style, color and opacity
-- Pan and zoom around an infinite canvas
-- Undo and redo
-- Share a board with a link
+My early motivation came from [Excalidraw](https://excalidraw.com), [tldraw](https://www.tldraw.com) and [Whimsical](https://whimsical.com). Using them is what got me started on building my own whiteboard. Also taking bit of inspiration from [jsbin](https://jsbin.com/), like how you can debug and brainstorm with web apps, share it with peers and once you are done, you can just literally exit and throw it away. Just like that , in craftbase, you can brainstorm your ideas on canvas to understand either software architecture, working model of a specific technology or start impromptu discussions , share with others and instead of throwing away, given that its infinite canvas, you can erase it or draw somewhere else on other space in the board.
 
-Live collaboration is built but turned off behind a flag. I am still hardening it. Once it is on, you can share a board and draw on it together in real time.
+Recently, with advent of coding agents, I am reviving it back again and maintaining it. Flying under the radar, but to let you know, I use it for my daily work, whether its for annotating on software's UI/UX (like you can take screenshot of a web page, drag it on craftbase board, draw/annotate on it and report back to the team), understanding the working model of some component or brainstorming with customer prospects.
 
-I work on this mostly on weekends. So expect the occasional bug. If you hit one, or want a feature, [open an issue](https://github.com/craftbase-org/craftbase/issues). I read all of them.
+## How it's built
+
+![Architecture](./src/assets/craftbase_frontend_architecture.png)
+
+P.S. *this architecture diagram is infact drawn on craftbase board* :)
+
+The canvas is rendered with [two.js](https://github.com/jonobr1/two.js), a 2D drawing library by [Jono Brandel](https://github.com/jonobr1). Two.js draws the scene. React handles the UI and state around it.
+
+The main component is the `Board`. It owns the canvas, the sidebar and the floating toolbar. Rendering goes through this chain:
+
+```
+Board (global state) → Canvas → ElementsRenderer → Component Element (event handler for each element) → Component Factory
+```
+
+`Canvas` has the rendering logic and the input handling (mouse, drag, zoom, pan). Each element type (shape, arrow, pencil stroke) has two parts:
+
+- **Factory.** Produces the element's template definition. Lives in `src/factory/`.
+- **Element.** A React component that mounts the element into the scene and attaches its event listeners. Lives in `src/components/elements/`.
+
+State is shared through React Context (`BoardContext`). There is no global store.
+
+**Stack:** React, TypeScript, Vite, Two.js, Apollo Client and Hasura (GraphQL).
 
 ## Use it in your React app
 
@@ -51,33 +63,6 @@ export function Whiteboard() {
 ```
 
 The board is 600px tall and full width by default. Change it with the `width` and `height` props. It needs `react` and `react-dom` 18 or 19. For props, saving and loading data and the full API, see the [package docs on npm](https://www.npmjs.com/package/craftbase?activeTab=readme).
-
-## History
-
-I released the first alpha of Craftbase in 2022. You can see the [LinkedIn post](https://lnkd.in/p/dewZWSsY) from back then.
-
-My early motivation came from [Excalidraw](https://excalidraw.com), [tldraw](https://www.tldraw.com) and [Whimsical](https://whimsical.com). Using them is what got me started on building my own whiteboard.
-
-## How it's built
-
-![Architecture](./src/assets/craftbase_frontend_architecture.png)
-
-The canvas is rendered with [two.js](https://github.com/jonobr1/two.js), a 2D drawing library by [Jono Brandel](https://github.com/jonobr1). Two.js draws the scene. React handles the UI and state around it.
-
-The main component is the `Board`. It owns the canvas, the sidebar and the floating toolbar. Rendering goes through this chain:
-
-```
-Board → Canvas → ElementRenderer → Component Element → Component Factory
-```
-
-`Canvas` has the rendering logic and the input handling (mouse, drag, zoom, pan). Each element type (shape, arrow, pencil stroke) has two parts:
-
-- **Factory.** Produces the element's template definition. Lives in `src/factory/`.
-- **Component.** A React component that mounts the element into the scene and attaches its event listeners. Lives in `src/components/elements/`.
-
-State is shared through React Context (`BoardContext`). There is no global store.
-
-**Stack:** React, TypeScript, Vite, Two.js, Apollo Client and Hasura (GraphQL).
 
 ## Running it locally
 
@@ -115,15 +100,5 @@ yarn test        # unit tests (vitest)
 yarn test:e2e    # end-to-end tests (playwright)
 ```
 
-## Perf test
-
-Numbers from before 0.8.3:
-
-```
-     1200 mixed elems (0.97 MB) | settle   3512 ms | blocking   2043 ms | svg nodes 7817 | selectable nodes 1200
-     3000 mixed elems (2.43 MB) | settle  15629 ms | blocking  14242 ms | svg nodes 19517 | selectable nodes 3000
-```
-
 ## Contributing
-
-Issues and pull requests are welcome. That includes features, suggestions and bug reports. It's a weekend project, so thanks for the patience.
+I work on this mostly on weekends. So expect the occasional bug. If you hit one, or want a feature, [open an issue](https://github.com/craftbase-org/craftbase/issues).
