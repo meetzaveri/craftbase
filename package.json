@@ -34,7 +34,6 @@
         "react-responsive": "10.0.0",
         "react-router-dom": "^7.18.2",
         "styled-components": "^6.1.11",
-        "subscriptions-transport-ws": "^0.11.0",
         "two.js": "^0.8.13",
         "use-immer": "^0.9.0"
     },
@@ -68,8 +67,7 @@
         "vite": "~6.4.5",
         "js-yaml": "^4.3.2",
         "@fastify/busboy": "^3.2.2",
-        "@babel/core": "^7.29.6",
-        "subscriptions-transport-ws/ws": "^7.5.11"
+        "@babel/core": "^7.29.6"
     },
     "eslintConfig": {
         "extends": "react-app/base"

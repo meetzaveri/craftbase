@@ -4,12 +4,9 @@ import {
     HttpLink,
     Observable,
     from,
-    split,
 } from '@apollo/client'
 import { setContext } from '@apollo/client/link/context'
 import { onError } from '@apollo/client/link/error'
-import { getMainDefinition } from '@apollo/client/utilities'
-import { WebSocketLink } from '@apollo/client/link/ws'
 
 import { ensureSession, getToken } from './auth'
 import {
@@ -68,29 +65,12 @@ export function createApolloClient(): ApolloClient<object> {
         }
     )
 
-    const wsLink = new WebSocketLink({
-        uri: import.meta.env.VITE_WS_GRAPHQL_ENDPOINT,
-        options: {
-            reconnect: true,
-            connectionParams: () => ({ headers: bearer() }),
-        },
-    })
-
-    const splitLink = split(
-        ({ query }) => {
-            const definition = getMainDefinition(query)
-            return (
-                definition.kind === 'OperationDefinition' &&
-                definition.operation === 'subscription'
-            )
-        },
-        wsLink,
-        // retry sits before authLink so the retried request reads the new token
-        from([retryOnAuthError, authLink, httpLink])
-    )
+    // Craftbase has no subscriptions, so there is no websocket link.
+    // retry sits before authLink so the retried request reads the new token
+    const link = from([retryOnAuthError, authLink, httpLink])
 
     return new ApolloClient({
-        link: splitLink,
+        link,
         cache: new InMemoryCache(),
     })
 }
