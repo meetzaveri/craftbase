@@ -46,15 +46,11 @@ export function Whiteboard() {
     const [data, setData] = useState<CraftbaseData>()
     const board = useRef<CraftbaseHandle>(null)
 
-    return (
-        <div style={{ height: 600 }}>
-            <Craftbase initialData={data} onChange={setData} ref={board} />
-        </div>
-    )
+    return <Craftbase initialData={data} onChange={setData} ref={board} />
 }
 ```
 
-The board fills its parent element, so give the parent a size. It needs `react` and `react-dom` 18 or 19. For props, saving and loading data and the full API, see the [package docs on npm](https://www.npmjs.com/package/craftbase?activeTab=readme).
+The board is 600px tall by default. Change it with the `height` prop. It needs `react` and `react-dom` 18 or 19. For props, saving and loading data and the full API, see the [package docs on npm](https://www.npmjs.com/package/craftbase?activeTab=readme).
 
 ## History
 

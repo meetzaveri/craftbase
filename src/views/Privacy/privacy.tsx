@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import routes from '../../routes'
 import { useMediaQueryUtils } from '../../constants/exportHooks'
 
-const LAST_UPDATED = 'October 25, 2026'
+const LAST_UPDATED = 'December 5, 2026'
 
 const ChevronLeft = (): ReactNode => (
     <svg
@@ -103,11 +103,19 @@ const PrivacyPage: React.FC = () => {
                         information &mdash; there is no account and no sign-up.
                     </p>
                     <p>
-                        This anonymous ID, along with a counter of how many
-                        times Craftbase has been opened from your browser, is
-                        stored in our database so the app can function. It is
-                        not linked to your real-world identity and is not shared
-                        with or sold to anyone.
+                        We keep this anonymous ID in our database, along with
+                        how many times Craftbase has been opened from your
+                        browser and when it was last opened. We use these to
+                        understand how often people come back. They are not
+                        linked to your real identity, and we don't share or sell
+                        them.
+                    </p>
+                    <p>
+                        Your browser also stores a sign-in token for this
+                        identity. Each time you open Craftbase, the app sends
+                        your anonymous ID and token to our sign-in service,
+                        which returns a fresh token. The service does not keep
+                        your IP address.
                     </p>
                     <p>
                         Because this identity lives in your browser's storage,
@@ -251,6 +259,15 @@ const PrivacyPage: React.FC = () => {
                         copies that other people have opened may persist
                         independently. If you'd like a shared board taken down,
                         contact us at the address below.
+                    </p>
+                </Section>
+
+                <Section title="Craftbase on other websites">
+                    <p>
+                        Craftbase is also available as a component that other
+                        websites can embed. An embedded board sends nothing to
+                        us. It keeps your work in memory until you allow it to
+                        use your browser's storage.
                     </p>
                 </Section>
 

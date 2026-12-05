@@ -23,15 +23,11 @@ export function Whiteboard() {
     const [data, setData] = useState<CraftbaseData>()
     const board = useRef<CraftbaseHandle>(null)
 
-    return (
-        <div style={{ height: 600 }}>
-            <Craftbase initialData={data} onChange={setData} ref={board} />
-        </div>
-    )
+    return <Craftbase initialData={data} onChange={setData} ref={board} />
 }
 ```
 
-The board fills its parent element. Give the parent a size.
+The board is 600px tall and as wide as its parent. Set `height` to change it, or pass `height="100%"` to fill a parent you've sized yourself.
 
 ## Props
 
@@ -43,6 +39,7 @@ The board fills its parent element. Give the parent a size.
 | `storageKey`  | `string`                        | none      | Namespaces stored keys, for several boards on one site.                  |
 | `theme`       | `'light' \| 'dark'`             | `'light'` | Color theme.                                                             |
 | `loadFonts`   | `boolean`                       | `true`    | Injects the Google Fonts stylesheet the board uses.                      |
+| `height`      | `number \| string`              | `600`     | Board height. A number is pixels; any CSS length works, e.g. `'100%'`.   |
 | `className`   | `string`                        | none      | Extra class on the root element.                                         |
 | `style`       | `CSSProperties`                 | none      | Inline style on the root element.                                        |
 

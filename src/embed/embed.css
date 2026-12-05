@@ -16,10 +16,11 @@
 @tailwind components;
 @tailwind utilities;
 
-/* The board fills whatever box the host gives it. `contain: layout paint`
-   makes this element the containing block for every `position: fixed` piece
-   of chrome (menu, toolbars, zoom, help), so they pin to the board instead of
-   the browser window. `isolation` keeps the canvas's negative z-indexes from
+/* Full width of the host's box. The component sets the height inline from
+   its `height` prop (default 600px), which overrides the 100% below.
+   `contain: layout paint` makes this element the containing block for every
+   `position: fixed` piece of chrome (menu, toolbars, zoom, help), so they pin
+   to the board instead of the browser window. `isolation` keeps the canvas's negative z-indexes from
    escaping under the host page. */
 :root {
     position: relative;
