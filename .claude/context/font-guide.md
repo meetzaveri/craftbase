@@ -4,14 +4,19 @@
 
 | Font             | Role                                                          | Import                    |
 | ---------------- | ------------------------------------------------------------- | ------------------------- |
-| **Geist**        | UI chrome, all app interface text                             | Google Fonts / Vercel CDN |
+| **Geist**        | UI chrome, all app interface text, headings and branding      | Google Fonts / Vercel CDN |
 | **Geist Mono**   | Numeric values, coordinates, hex codes                        | Google Fonts / Vercel CDN |
-| **Fraunces**     | Branding, headings, display text                              | Google Fonts              |
 | **Caveat Brush** | Canvas text — the **default** for anything drawn on the board | Google Fonts              |
 | **Caveat**       | Canvas text — alternate, user-selectable                      | Google Fonts              |
 
 > **Canvas ≠ app chrome.** The app UI defaults to Geist; the _canvas_ defaults to
 > Caveat Brush. Don't collapse the two — see §5.
+
+> **No Fraunces.** Headings and branding used to be Fraunces. It was dropped
+> (2026-12-05) because its variable file was the largest font on first load
+> (67.5 kB) and nothing on the first screen used it. The `display` role token
+> stays and now resolves to Geist (set bold where a heading needs weight).
+> Don't add a display face back without weighing that load cost.
 
 ---
 
@@ -23,7 +28,7 @@ This is the live link in `index.html` — keep it in sync when adding a family:
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
-    href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Geist+Mono:wght@100..900&family=Geist:wght@100..900&family=Caveat+Brush&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Geist+Mono:wght@100..900&family=Geist:wght@100..900&family=Caveat+Brush&display=swap"
     rel="stylesheet"
 />
 ```
@@ -41,7 +46,7 @@ Defined in `src/App.css`:
 :root {
     --font-ui: 'Geist', system-ui, sans-serif;
     --font-mono: 'Geist Mono', monospace;
-    --font-display: 'Fraunces', Georgia, serif;
+    --font-display: 'Geist', system-ui, sans-serif;
     --font-sketch: 'Caveat Brush', cursive;
     --font-caveat-brush: 'Caveat Brush', cursive;
 }
@@ -57,7 +62,7 @@ canvas default ever changes again.
 fontFamily: {
     ui:      ['Geist', 'system-ui', 'sans-serif'],
     mono:    ['Geist Mono', 'monospace'],
-    display: ['Fraunces', 'Georgia', 'serif'],
+    display: ['Geist', 'system-ui', 'sans-serif'],
     sketch:  ['Caveat Brush', 'cursive'],
 },
 ```
@@ -106,7 +111,7 @@ button {
 ;<div className="font-ui text-sm font-medium">Stroke Width</div>
 ```
 
-> **Rule:** Never use Fraunces, Geist Mono, Caveat, or Caveat Brush anywhere inside the toolbar or sidebar. Geist only.
+> **Rule:** Never use Geist Mono, Caveat, or Caveat Brush anywhere inside the toolbar or sidebar. Geist only.
 
 ---
 
@@ -142,7 +147,7 @@ button {
 
 ### 3. Branding & Marketing (Logo wordmark, Landing page hero, Taglines)
 
-**Font:** Fraunces  
+**Font:** Geist via `font-display` (bold)  
 **When:** The Craftbase wordmark, hero headlines on the landing page, onboarding screens, marketing copy.
 
 ```css
@@ -165,13 +170,14 @@ button {
 </h1>
 ```
 
-> **Tip:** Use Fraunces italic for pull quotes, empty state messages, or any moment you want warmth and personality — e.g. _"Nothing here yet. Start sketching."_
+> **Tip:** Use the `font-display` token, not `font-ui`, even though both are
+> Geist today. The role token is what changes if a display face comes back.
 
 ---
 
 ### 4. App Headings & Section Titles (Inside the app, not toolbar)
 
-**Font:** Fraunces  
+**Font:** Geist via `font-display` (semibold or bold)  
 **When:** Page titles, modal headings, section headers inside panels or dialogs.
 
 ```css
@@ -192,7 +198,8 @@ button {
 ;<h2 className="font-display text-xl font-normal">Share Board</h2>
 ```
 
-> **Avoid** using Fraunces at small sizes (below 14px). It loses its character and competes with Geist.
+> Weight carries the hierarchy now that headings and body share a family.
+> Use `font-semibold` or `font-bold` on headings.
 
 ---
 
@@ -244,7 +251,7 @@ text must re-wrap and the shape may need to grow.
 
 ### 7. Empty States & Microcopy
 
-**Font:** Fraunces italic  
+**Font:** Geist via `font-display`, italic  
 **When:** Empty canvas messages, onboarding hints, "no results" states — moments where Craftbase has a voice.
 
 ```jsx
@@ -256,7 +263,6 @@ text must re-wrap and the shape may need to grow.
 </p>
 ```
 
-> This is where Craftbase's playful personality shows up most clearly. A single italic Fraunces line in an empty state does more brand work than a paragraph of Geist ever could.
 
 ---
 
@@ -269,10 +275,10 @@ text must re-wrap and the shape may need to grow.
 | Coordinates, dimensions  | Geist Mono     | 400       | Normal |
 | Hex colors, percentages  | Geist Mono     | 400       | Normal |
 | Zoom level, status bar   | Geist Mono     | 400 / 500 | Normal |
-| Logo / wordmark          | Fraunces       | 600       | Normal |
-| Landing page hero        | Fraunces       | 600       | Normal |
-| App modal / panel titles | Fraunces       | 400       | Normal |
-| Empty states, microcopy  | Fraunces       | 400       | Italic |
+| Logo / wordmark          | Geist          | 600       | Normal |
+| Landing page hero        | Geist          | 600 / 700 | Normal |
+| App modal / panel titles | Geist          | 600       | Normal |
+| Empty states, microcopy  | Geist          | 400       | Italic |
 | Canvas text (default)    | Caveat Brush   | 400       | Normal |
 | Canvas text (alternates) | Caveat / Geist | 400       | Normal |
 
@@ -280,11 +286,8 @@ text must re-wrap and the shape may need to grow.
 
 ## What to Avoid
 
-- **Don't mix Fraunces and the Caveats** in the same area — they're both expressive and will clash.
 - **Don't use Caveat or Caveat Brush in UI chrome** — they signal "rough draft", which is wrong for navigation and controls. Handwritten faces are canvas-only.
-- **Don't use Geist for branding** — it's invisible by design, which is a liability for identity.
 - **Don't hard-code `'Caveat Brush'` at a call site** — reference `DEFAULT_TEXT_FONT_FAMILY` so the default stays swappable in one place.
 - **Don't ask Caveat Brush for bold** — it has no bold cut; you'll get fake bold.
-- **Don't use Fraunces below 14px** — its optical sizing works best at display and heading sizes.
 - **Don't use Geist Mono for labels or headings** — it's data-only; used elsewhere it feels cold and technical.
 - **Don't use Geist Mono on the canvas** — canvas text should feel human, not like a terminal.

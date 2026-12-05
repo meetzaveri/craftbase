@@ -1,0 +1,34 @@
+/* Blur overlay over the board shell while the app boots. Blocks every pointer
+   event until the canvas is live, then fades out (BOOT_GUARD_FADE_MS). */
+
+.cb-boot-guard {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: progress;
+    background-color: rgb(var(--color-canvas) / 0.35);
+    /* autoprefixer: ignore next */
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    opacity: 1;
+    transition: opacity 150ms ease-out;
+}
+
+/* Fading out: let clicks through right away, the canvas is already live. */
+.cb-boot-guard.is-releasing {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.cb-boot-guard-caption {
+    padding: 6px 12px;
+    border-radius: 9999px;
+    font-size: 13px;
+    color: rgb(var(--color-ink-mid));
+    background-color: rgb(var(--color-card) / 0.9);
+    border: 1px solid rgb(var(--color-border-panel));
+    user-select: none;
+}

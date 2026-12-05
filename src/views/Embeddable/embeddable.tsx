@@ -57,8 +57,7 @@ const EmbeddablePage: React.FC = () => {
     // here gives this page a unique title/snippet when crawled and when shared.
     useEffect(() => {
         const prevTitle = document.title
-        document.title =
-            'Embeddable Whiteboard for React Apps — Craftbase'
+        document.title = 'Embeddable Whiteboard for React Apps — Craftbase'
 
         const description =
             'Embed Craftbase, a whiteboard canvas, into your React app with npm install craftbase and a single <Craftbase /> component. Your app owns the board data. No backend needed.'
@@ -111,23 +110,46 @@ const EmbeddablePage: React.FC = () => {
                         Embeddable Whiteboard for React
                     </h1>
                     <p className="text-sm tablet-landscape:text-base text-ink-muted leading-relaxed">
-                        Craftbase is an embeddable whiteboard you can drop into
-                        any React app as one component. Mount{' '}
-                        <code className="text-accent-dark">{'<Craftbase />'}</code>{' '}
-                        and you get shapes, connectors, text, freehand drawing,
-                        pan and zoom. No backend is needed. Your app holds the
-                        board data, and the user decides whether their browser
-                        keeps a copy.
+                        <a
+                            href="https://www.npmjs.com/package/craftbase"
+                            target="_blank"
+                            className="text-accent-dark no-underline border-b border-accent-dark"
+                        >
+                            Craftbase
+                        </a>{' '}
+                        is also available as an npm package which can be used as
+                        embeddable whiteboard you can drop into any React app as
+                        one component. Insert{' '}
+                        <code className="text-accent-dark">
+                            {'<Craftbase />'}
+                        </code>{' '}
+                        and you get the infinite canvas whiteboard right into
+                        your frontend react app. No backend is needed. Your app
+                        holds the board data, and the user decides whether their
+                        browser keeps a copy.
+                    </p>
+                    <p className="mt-2 text-sm tablet-landscape:text-base text-ink-muted leading-relaxed">
+                        It doesn't have some of the capabilities like its parent
+                        app available at{' '}
+                        <a
+                            target="_blank"
+                            href="https://craftbase.org"
+                            className="text-accent-dark no-underline border-b border-accent-dark"
+                        >
+                            craftbase.org
+                        </a>{' '}
+                        like connectors or export functionality given the nature
+                        of embeddable form of craftbase.
                     </p>
                 </header>
 
                 <Section title="Install">
                     <CodeBlock>{`npm install craftbase`}</CodeBlock>
                     <p className="text-xs tablet-landscape:text-sm text-ink-muted leading-relaxed mt-3">
-                        Needs <code className="text-accent-dark">react</code> and{' '}
-                        <code className="text-accent-dark">react-dom</code> 18 or
-                        19. The package ships compiled JavaScript, one CSS file
-                        and TypeScript types, so it works with any bundler.
+                        Needs <code className="text-accent-dark">react</code>{' '}
+                        and <code className="text-accent-dark">react-dom</code>{' '}
+                        18 or 19. The package ships compiled JavaScript, one CSS
+                        file and TypeScript types, so it works with any bundler.
                     </p>
                 </Section>
 
@@ -135,7 +157,11 @@ const EmbeddablePage: React.FC = () => {
                     <p className="text-xs tablet-landscape:text-sm text-ink-muted leading-relaxed mb-3">
                         Render it inside an element that has a size. The board
                         fills that element. Keep the data in your own state with{' '}
-                        <code className="text-accent-dark">onChange</code>.
+                        <code className="text-accent-dark">onChange</code>. This
+                        assumes you have typescript react app instead of plain
+                        vanilla JS react app. In that case (of plain vanilla JS
+                        react app), you can remove the typescript specific
+                        notations from this example app and use it in your app.
                     </p>
                     <CodeBlock>{`import { useRef, useState } from 'react'
 import { Craftbase } from 'craftbase'
@@ -161,8 +187,9 @@ export default function Whiteboard() {
                 <Section title="Where your whiteboard data lives">
                     <p className="text-xs tablet-landscape:text-sm text-ink-muted leading-relaxed mb-3">
                         Your component gets the whole board through{' '}
-                        <code className="text-accent-dark">onChange</code>. Separately,
-                        the <code className="text-accent-dark">storage</code> prop
+                        <code className="text-accent-dark">onChange</code>.
+                        Separately, the{' '}
+                        <code className="text-accent-dark">storage</code> prop
                         decides whether the browser keeps a copy:
                     </p>
                     <ul className="list-disc pl-5 space-y-1.5 text-xs tablet-landscape:text-sm text-ink-muted leading-relaxed mb-3">
@@ -199,13 +226,17 @@ export default function Whiteboard() {
                             inside the board.
                         </li>
                         <li>
-                            <code className="text-accent-dark">theme</code>{' '}
-                            switches between light and dark.
+                            One board per react app. TLDR; The board stays in
+                            the browser.
                         </li>
-                        <li>One board per page.</li>
                         <li>
-                            No image elements, and no sharing. The board stays
-                            in the browser.
+                            It still doesn't have support for
+                            <ul className="list-disc pl-5 space-y-1.5 text-xs tablet-landscape:text-sm text-ink-muted leading-relaxed">
+                                <li>image elements</li>
+                                <li>share board</li>
+                                <li>experimental features like connectors</li>
+                                <li>switch theme (light/dark) </li>
+                            </ul>
                         </li>
                     </ul>
                 </Section>
@@ -217,8 +248,8 @@ export default function Whiteboard() {
                         justify-between gap-3 shadow-card"
                 >
                     <div className="text-xs tablet-landscape:text-sm text-ink-mid">
-                        Want the full API and extension points? Browse the source
-                        and docs on GitHub.
+                        For full information, browse its source and docs on
+                        GitHub.
                     </div>
                     <a
                         href="https://github.com/craftbase-org/craftbase"

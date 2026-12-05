@@ -156,6 +156,7 @@ import type {
     CurrentElement,
 } from './types/board'
 import { cbStorage } from './utils/storage'
+import { releaseBootGuard, raiseBootGuard } from './utils/bootGuard'
 import { isDarkTheme, getThemeRoot, toCanvasLocal, getCanvasOrigin, isForeignEvent } from './utils/embedRoot'
 
 /**
@@ -5102,6 +5103,10 @@ const Canvas: React.FC<CanvasProps> = (props) => {
             ty: two.scene.translation.y,
         })
 
+        // The ZUI exists, so the chrome's actions now work: lift the boot
+        // overlay (app only; nothing renders it in the embed).
+        releaseBootGuard()
+
         // Two.js `fullscreen: true` mutates document.body inline styles
         // (overflow:hidden, position:fixed, margin/padding/inset:0) and binds
         // a window 'resize' listener — none of which it auto-reverts. Without
@@ -5111,6 +5116,7 @@ const Canvas: React.FC<CanvasProps> = (props) => {
         // browser defaults take over again; remounting the Board re-applies
         // them, so the whiteboard's no-scroll behavior is unchanged.
         return () => {
+            raiseBootGuard()
             zui_instance?.disconnectThemeObserver?.()
             zui_instance?.disposeEraserTrail?.()
             zui_instance?.disposeWindowListeners?.()

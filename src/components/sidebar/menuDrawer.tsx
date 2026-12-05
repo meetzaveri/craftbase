@@ -12,20 +12,7 @@ import ShortcutsModal from './shortcutsModal'
 import SettingsIcon from '../../assets/settings.svg?react'
 import HelpIcon from '../../assets/help.svg?react'
 import ChevronRightIcon from '../../assets/chevron-right.svg?react'
-
-const HamburgerIcon = (): ReactElement => (
-    <svg
-        width="16"
-        height="16"
-        viewBox="0 0 16 16"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-    >
-        <rect x="2" y="3.5" width="12" height="1.5" rx="0.75" fill="#8C7E6A" />
-        <rect x="2" y="7.25" width="12" height="1.5" rx="0.75" fill="#8C7E6A" />
-        <rect x="2" y="11" width="12" height="1.5" rx="0.75" fill="#8C7E6A" />
-    </svg>
-)
+import MenuButton, { MENU_ANCHOR_CLASS, MENU_ANCHOR_STYLE } from './menuButton'
 
 const ExternalIcon = (): ReactElement => (
     <svg
@@ -217,25 +204,13 @@ const MenuDrawer = (): ReactElement => {
         <>
             <div
                 ref={refNode}
-                className="relative bg-card-bg border border-border-panel rounded-card"
-                style={{
-                    position: 'fixed',
-                    top: '8px',
-                    left: '10px',
-                    zIndex: 10,
-                }}
+                className={MENU_ANCHOR_CLASS}
+                style={MENU_ANCHOR_STYLE}
             >
-                <div
-                    title="Menu"
-                    className={`
-                        w-10 h-10 flex items-center justify-center rounded cursor-pointer
-                        transition-all ease-in-out duration-200
-                        ${showMenu ? 'bg-accent/50' : 'hover:bg-accent/50'}
-                    `}
+                <MenuButton
+                    active={showMenu}
                     onClick={(): void => setShowMenu((prev) => !prev)}
-                >
-                    <HamburgerIcon />
-                </div>
+                />
 
                 <div
                     className="absolute left-0"

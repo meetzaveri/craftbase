@@ -36,6 +36,7 @@ import { requestImageInsert } from '../../hooks/useImageDrop'
 import ShareLinkPopup from './shareLinkPopup'
 import ThemeSwitcher from './themeSwitcher'
 import MenuDrawer from './menuDrawer'
+import { TOP_RIGHT_BAR_CLASS, SAVING_SLOT_CLASS } from './topRightBar'
 import { cbStorage } from '../../utils/storage'
 
 const DRAW_SHAPE_TYPES = ['circle', 'rectangle', 'diamond']
@@ -606,10 +607,10 @@ const PrimarySidebar = (): ReactElement => {
                     </div>
                 </div>
             )}
-            <div className="absolute top-2 right-1rem flex items-center px-2 gap-1">
+            <div className={TOP_RIGHT_BAR_CLASS}>
                 <div
                     id="show-saving-loader"
-                    className="w-28 h-9 pr-2 transition-all opacity-0"
+                    className={`${SAVING_SLOT_CLASS} transition-all opacity-0`}
                     style={{ zIndex: -1 }}
                 >
                     <div className="w-auto bg-greens-g400 text-greens-g75 px-4 py-2 rounded-md shadow-md">

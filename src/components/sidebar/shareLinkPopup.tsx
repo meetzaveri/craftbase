@@ -4,7 +4,8 @@ import { useMutation } from '@apollo/client'
 
 import Button from '../common/button'
 import Modal from '../common/modal'
-import ShareIcon from '../../assets/share-android.svg?react'
+import ShareTriggerButton from './shareTriggerButton'
+import { SHARE_SLOT_CLASS, SHARE_SLOT_STYLE } from './topRightBar'
 import CopyIcon from '../../assets/copy.svg'
 import { useBoardContext } from '../../views/Board/boardContext'
 import { UPDATE_BOARD_VISIBILITY } from '../../schema/mutations'
@@ -116,21 +117,12 @@ const ShareLinkPopup = (): ReactElement => {
 
     return (
         <>
-            <div className="relative " ref={refNode} style={{ right: '-9px' }}>
-                <div
-                    className="px-1 py-1 border-border-panel border  flex items-center justify-center rounded-md bg-card-bg text-ink font-semibold cursor-pointer "
-                    onClick={handleShareClick}
-                >
-                    {/* <div className="pr-2 text-white">Share</div>{' '} */}
-                    <div className="px-2 py-2 hover:bg-accent/50 rounded-md">
-                        <ShareIcon
-                            width={20}
-                            height={20}
-                            strokeWidth={1.5}
-                            stroke="currentColor"
-                        />
-                    </div>
-                </div>
+            <div
+                className={SHARE_SLOT_CLASS}
+                ref={refNode}
+                style={SHARE_SLOT_STYLE}
+            >
+                <ShareTriggerButton onClick={handleShareClick} />
 
                 <div
                     className="absolute top-12 right-0 transition-all ease-in duration-200"

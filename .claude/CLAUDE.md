@@ -122,7 +122,6 @@ When testing on a real mobile device (laptop and phone on same WiFi):
 1. Replace `localhost` with the laptop's LAN IP (e.g. `10.151.106.95`) in `.env`:
     ```
     VITE_GRAPHQL_ENDPOINT=http://<LAN_IP>:8080/v1/graphql
-    VITE_WS_GRAPHQL_ENDPOINT=ws://<LAN_IP>:8080/v1/graphql
     ```
 2. Ensure `vite.config.mjs` has `host: true` and `allowedHosts: ['<LAN_IP>']` (no `http://` prefix).
 3. Restart the dev server, then open `http://<LAN_IP>:5180` on mobile.
@@ -135,7 +134,7 @@ See detailed notes in `.claude/context/` for feature-specific implementation det
 - `.claude/context/floating-toolbar.md` - Floating toolbar activation and structure
 - `.claude/context/undo-history.md` - Undo/history stack: action entry shapes, `recordToHistoryLog`, and `undoLastAction()` as the canonical rollback for any failed mutation
 - `.claude/context/responsive-design.md` - When to use Tailwind responsive prefixes vs `useMediaQueryUtils` hook; breakpoint values for both; the core decision rule
-- `.claude/context/font-guide.md` - Font system: Geist (UI chrome), Fraunces (branding/headings), Caveat Brush (canvas sketch); CSS variables, Tailwind config, and usage rules per area
+- `.claude/context/font-guide.md` - Font system: Geist (UI chrome and headings), Caveat Brush (canvas sketch); CSS variables, Tailwind config, and usage rules per area
 - `.claude/context/reorder.md` - How reording/positioning of elements in Z-Axis (Z-order) works in craftbase
 - `.claude/context/image-elements.md` - Local-mode-only image elements: IndexedDB blob store + `metadata.assetId` reference, native `<image>` rendering, share/load stripping, export inlining
 - `.claude/context/v1-readiness-roadmap.md` - the roadmpa for v1 readiness of craftbase consisting of plan and promises of data durability, API stability and operational confidence.
