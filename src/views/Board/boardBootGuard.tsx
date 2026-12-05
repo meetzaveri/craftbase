@@ -17,7 +17,7 @@ const BoardBootGuard = (): ReactElement | null => {
             caption={
                 isPersistedBoardPath(pathname)
                     ? 'loading your board'
-                    : 'setting up your canvas'
+                    : 'setting up your canvas...'
             }
         />
     )

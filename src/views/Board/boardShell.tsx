@@ -10,6 +10,7 @@ import MenuButton, {
     MENU_ANCHOR_STYLE,
 } from '../../components/sidebar/menuButton'
 import ShareTriggerButton from '../../components/sidebar/shareTriggerButton'
+import HelpTriggerButton from '../../components/helpTriggerButton'
 import {
     TOP_RIGHT_BAR_CLASS,
     SAVING_SLOT_CLASS,
@@ -54,10 +55,10 @@ interface BoardShellProps {
 
 /**
  * Placeholder board shown while the session call and the board chunk load:
- * the empty canvas plus the menu button, shapes toolbar, theme switch and zoom
- * controls at their final positions. It reuses the real toolbar, theme switch
- * and zoom components (against a stub context) so nothing jumps when the
- * live board replaces it. BootGuard sits on top and blocks clicks.
+ * the empty canvas plus the menu button, shapes toolbar, theme switch, share,
+ * zoom and help buttons at their final positions. It reuses the real toolbar,
+ * theme switch and zoom components (against a stub context) so nothing jumps
+ * when the live board replaces it. BootGuard sits on top and blocks clicks.
  */
 const BoardShell = ({ isPersisted }: BoardShellProps): ReactElement => {
     const { isMobile } = useMediaQueryUtils()
@@ -78,9 +79,8 @@ const BoardShell = ({ isPersisted }: BoardShellProps): ReactElement => {
                     <div className={TOP_RIGHT_BAR_CLASS}>
                         <div className={SAVING_SLOT_CLASS} />
                         <ThemeSwitcher />
-                        {/* Share comes with the live board; hold its slot. */}
                         <div
-                            className={`${SHARE_SLOT_CLASS} invisible`}
+                            className={SHARE_SLOT_CLASS}
                             style={SHARE_SLOT_STYLE}
                         >
                             <ShareTriggerButton />
@@ -88,6 +88,7 @@ const BoardShell = ({ isPersisted }: BoardShellProps): ReactElement => {
                     </div>
                 )}
                 {!isMobile && <ZoomControls />}
+                {!isMobile && <HelpTriggerButton />}
             </div>
         </BoardContext.Provider>
     )
