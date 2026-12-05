@@ -1,9 +1,17 @@
 import React, { Component, useEffect, useState } from 'react'
-import { Routes, Route, BrowserRouter, useParams } from 'react-router-dom'
+import {
+    Routes,
+    Route,
+    BrowserRouter,
+    useLocation,
+    useParams,
+} from 'react-router-dom'
 
 import { ApolloProvider } from '@apollo/client'
 
-import BoardViewContainer from './views/Board'
+import BoardViewContainer, { preloadBoardPage } from './views/Board'
+import BoardShell from './views/Board/boardShell'
+import BoardBootGuard from './views/Board/boardBootGuard'
 import HomePageViewContainer from './views/Home'
 import SupportViewContainer from './views/Support'
 import PrivacyViewContainer from './views/Privacy'
@@ -13,6 +21,8 @@ import CraftbaseLoader from './components/common/craftbaseLoader'
 import routes from './routes'
 import { createApolloClient } from './utils/apolloClient'
 import { ensureSession } from './utils/auth'
+import { releaseBootGuard } from './utils/bootGuard'
+import { isBoardPath, isPersistedBoardPath } from './utils/boardRoutes'
 
 import './App.css'
 
@@ -20,14 +30,22 @@ import './common.css'
 
 const apolloClient = createApolloClient()
 
+// Fetch the board chunk alongside the session call, not after it.
+if (isBoardPath(window.location.pathname)) preloadBoardPage()
+
 function AppInit({ children }: { children: React.ReactNode }) {
     const [ready, setReady] = useState(false)
     const [error, setError] = useState(false)
+    const { pathname } = useLocation()
 
     useEffect(() => {
         ensureSession()
             .then(() => setReady(true))
-            .catch(() => setError(true))
+            .catch(() => {
+                // The error message must stay readable, not blurred.
+                releaseBootGuard()
+                setError(true)
+            })
     }, [])
 
     if (error) {
@@ -37,7 +55,13 @@ function AppInit({ children }: { children: React.ReactNode }) {
             </div>
         )
     }
-    if (!ready) return <CraftbaseLoader />
+    if (!ready) {
+        return isBoardPath(pathname) ? (
+            <BoardShell isPersisted={isPersistedBoardPath(pathname)} />
+        ) : (
+            <CraftbaseLoader />
+        )
+    }
     return <>{children}</>
 }
 
@@ -57,6 +81,7 @@ class App extends Component {
         return (
             <BrowserRouter>
                 <ApolloProvider client={apolloClient}>
+                    <BoardBootGuard />
                     <AppInit>
                         <div className="App ">
                             <Routes>

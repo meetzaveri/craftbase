@@ -1891,7 +1891,7 @@ const BoardViewPage: React.FC<BoardProps> = (props) => {
         if (sel?.group?.data?.elementData) {
             sel.group.data.elementData.metadata = updatedMetadata
         }
-        // Re-wrap + re-fit height: some families (e.g. Fraunces) render wider
+        // Re-wrap + re-fit height: some families (e.g. Geist) render wider
         // than Caveat at the same size, changing the wrap — and switching back
         // to the narrower family must give the height back.
         reflowShapeTextAfterStyleChange(

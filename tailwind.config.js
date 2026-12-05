@@ -28,7 +28,7 @@ module.exports = {
 
         fontFamily: {
             ui: ['Geist', 'system-ui', 'sans-serif'],
-            display: ['Fraunces', 'Georgia', 'serif'],
+            display: ['Geist', 'system-ui', 'sans-serif'],
             sketch: ['Caveat Brush', 'cursive'],
             mono: ['Geist Mono', 'monospace'], // added — for coordinates, hex values, dimension chips
         },
