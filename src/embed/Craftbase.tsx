@@ -41,6 +41,11 @@ export interface CraftbaseProps {
      * Pass '100%' to fill a parent you've sized yourself.
      */
     height?: number | string
+    /**
+     * Board width: pixels as a number, or any CSS length. Default '100%',
+     * the full width of the parent.
+     */
+    width?: number | string
     className?: string
     style?: CSSProperties
 }
@@ -50,6 +55,7 @@ export type CraftbaseHandle = BoardApi
 // A board with no height renders as an invisible 0px strip, so it gets a
 // usable size by default instead of depending on the host to size a parent.
 const DEFAULT_HEIGHT = 600
+const DEFAULT_WIDTH = '100%'
 
 const NOOP_API: BoardApi = {
     load: () => {},
@@ -66,6 +72,7 @@ function CraftbaseInner(
         theme = 'light',
         loadFonts = true,
         height = DEFAULT_HEIGHT,
+        width = DEFAULT_WIDTH,
         className,
         style,
     }: CraftbaseProps,
@@ -121,8 +128,8 @@ function CraftbaseInner(
             className={`cb-embed ${theme === 'dark' ? 'dark' : ''} ${
                 className ?? ''
             }`}
-            // `style` last, so an explicit style.height still wins.
-            style={{ height, ...style }}
+            // `style` last, so an explicit style.width/height still wins.
+            style={{ width, height, ...style }}
             data-craftbase-root=""
         >
             <ApolloProvider client={client}>
@@ -145,8 +152,8 @@ function CraftbaseInner(
 }
 
 /**
- * Embeddable craftbase whiteboard. 600px tall by default (see `height`),
- * full width of its parent. One instance per page.
+ * Embeddable craftbase whiteboard. 600px tall and the full width of its
+ * parent by default (see `height` and `width`). One instance per page.
  */
 export const Craftbase = forwardRef(CraftbaseInner)
 Craftbase.displayName = 'Craftbase'

@@ -11,8 +11,46 @@
 
 let embedRoot: HTMLElement | null = null
 
+// Width of the embed root, kept current by a ResizeObserver, so layout that
+// depends on screen width (the mobile toolbar, hidden zoom/help) can follow
+// the board's own box in the embed. Null in the app.
+let embedWidth: number | null = null
+let widthObserver: ResizeObserver | null = null
+const widthListeners = new Set<() => void>()
+
+const setEmbedWidth = (width: number | null): void => {
+    if (width === embedWidth) return
+    embedWidth = width
+    widthListeners.forEach((listener) => listener())
+}
+
 export function setEmbedRoot(el: HTMLElement | null): void {
     embedRoot = el
+    widthObserver?.disconnect()
+    widthObserver = null
+    if (!el) {
+        setEmbedWidth(null)
+        return
+    }
+    setEmbedWidth(el.getBoundingClientRect().width)
+    if (typeof ResizeObserver === 'undefined') return
+    widthObserver = new ResizeObserver((entries) => {
+        const entry = entries[0]
+        if (entry) setEmbedWidth(entry.contentRect.width)
+    })
+    widthObserver.observe(el)
+}
+
+/** Embed root width in px, or null in the standalone app. */
+export function getEmbedWidth(): number | null {
+    return embedWidth
+}
+
+export function subscribeEmbedWidth(listener: () => void): () => void {
+    widthListeners.add(listener)
+    return (): void => {
+        widthListeners.delete(listener)
+    }
 }
 
 /** Element carrying the `dark` class and the theme CSS variables. */

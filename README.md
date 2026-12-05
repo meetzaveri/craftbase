@@ -50,7 +50,7 @@ export function Whiteboard() {
 }
 ```
 
-The board is 600px tall by default. Change it with the `height` prop. It needs `react` and `react-dom` 18 or 19. For props, saving and loading data and the full API, see the [package docs on npm](https://www.npmjs.com/package/craftbase?activeTab=readme).
+The board is 600px tall and full width by default. Change it with the `width` and `height` props. It needs `react` and `react-dom` 18 or 19. For props, saving and loading data and the full API, see the [package docs on npm](https://www.npmjs.com/package/craftbase?activeTab=readme).
 
 ## History
 

@@ -16,8 +16,8 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Full width of the host's box. The component sets the height inline from
-   its `height` prop (default 600px), which overrides the 100% below.
+/* The component sets width and height inline from its `width` and `height`
+   props (defaults 100% and 600px), which override the values below.
    `contain: layout paint` makes this element the containing block for every
    `position: fixed` piece of chrome (menu, toolbars, zoom, help), so they pin
    to the board instead of the browser window. `isolation` keeps the canvas's negative z-indexes from
