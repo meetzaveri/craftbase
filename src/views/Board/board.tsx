@@ -1409,6 +1409,7 @@ const BoardViewPage: React.FC<BoardProps> = (props) => {
     }
 
     const deleteBulkComponentsFromLocalStore = (ids: string[]) => {
+        promoteWelcomeSketch()
         ensureBackgroundBoard()
 
         const detachEntries = detachArrowsForDeletedShapes(ids)
@@ -1438,6 +1439,7 @@ const BoardViewPage: React.FC<BoardProps> = (props) => {
 
     // Snapshots full component state before deletion, then removes from store and DB
     const deleteComponentFromLocalStore = (id: string) => {
+        promoteWelcomeSketch()
         ensureBackgroundBoard()
 
         const detachEntries = detachArrowsForDeletedShapes([id])

@@ -191,11 +191,20 @@ function GroupedObjectWrapper(props: ElementProps): ReactElement {
             element.translation.x = newX
             element.translation.y = newY
 
-            let newMetadata = element.elementData.metadata
+            const childId = element.elementData.id
+            const current = (stateRefForComponentStore?.current?.[childId] ??
+                {}) as ShapeLike
+            // Pitfall: elementData is frozen at mount, so its metadata misses
+            // earlier moves. Shift from the store's copy instead.
+            const baseMetadata =
+                current.metadata !== undefined
+                    ? current.metadata
+                    : element.elementData.metadata
+            let newMetadata = baseMetadata
             if (
                 (element.elementData.componentType === 'pencil' ||
                     isCurvedPathType(element.elementData.componentType)) &&
-                Array.isArray(element.elementData.metadata)
+                Array.isArray(baseMetadata)
             ) {
                 // A group move is a uniform translation: shift the ABSOLUTE
                 // vertex array by the same delta as the element origin. Floats,
@@ -209,18 +218,13 @@ function GroupedObjectWrapper(props: ElementProps): ReactElement {
                 // render the stroke jagged.
                 const dxMeta = newX - prevTx
                 const dyMeta = newY - prevTy
-                newMetadata = element.elementData.metadata.map(
-                    (vert: ShapeLike) => ({
-                        x: vert.x + dxMeta,
-                        y: vert.y + dyMeta,
-                        ...(vert.lw !== undefined ? { lw: vert.lw } : {}),
-                    })
-                )
+                newMetadata = baseMetadata.map((vert: ShapeLike) => ({
+                    x: vert.x + dxMeta,
+                    y: vert.y + dyMeta,
+                    ...(vert.lw !== undefined ? { lw: vert.lw } : {}),
+                }))
             }
 
-            const childId = element.elementData.id
-            const current = (stateRefForComponentStore?.current?.[childId] ??
-                {}) as ShapeLike
             const updateObj = {
                 metadata: newMetadata,
                 x: newX,
@@ -239,6 +243,9 @@ function GroupedObjectWrapper(props: ElementProps): ReactElement {
                 updatedBy: current.updatedBy,
             }
             updateComponentBulkPropertiesInLocalStore(childId, updateObj, true)
+            // Keep the frozen elementData in step with the store, like the resize
+            // path does, so later readers see the moved vertices.
+            element.elementData.metadata = newMetadata
             batchEntries.push({
                 action: 'UPDATE_BULK',
                 id: childId,
