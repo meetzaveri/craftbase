@@ -5,6 +5,7 @@ import { useMediaQueryUtils } from '../../constants/exportHooks'
 import ColorPicker from '../utils/colorPicker'
 import OpacitySlider from '../utils/opacitySlider'
 import Tooltip from '../common/tooltip'
+import { canDeleteSelection } from '../../utils/deleteSelection'
 import { TEXT_SIZES_ARRAY, fillEssentialShades } from '../../utils/constants'
 import { MIXED, inspectGroupValues } from '../../utils/groupInspect'
 import { readOpacity } from '../../utils/canvasUtils'
@@ -677,6 +678,10 @@ const ElementPropertiesToolbar = () => {
     if (isElementDragging) return null
 
     const sections = SETS[setKey as keyof typeof SETS]
+    // Sits above the mobile delete button when that is showing.
+    const mobileBottom = canDeleteSelection(selectedComponent, selectedGroup)
+        ? 112
+        : 60
     // Reorder controls apply to an actually-selected element (single shape or
     // group). Hidden in pencil mode (armed pencil has no selection to reorder)
     // and in the default/armed-tool panels where nothing is selected yet.
@@ -868,14 +873,14 @@ const ElementPropertiesToolbar = () => {
             style={
                 isMobile
                     ? {
-                          bottom: '60px',
+                          bottom: `${mobileBottom}px`,
                           right: '10px',
                           width: '208px',
                           zIndex: 20,
                           // Anchored to the bottom; cap the height to the space
                           // above so a tall group still scrolls inside the panel
                           // instead of overflowing past the top of the screen.
-                          maxHeight: 'calc(100dvh - 70px)',
+                          maxHeight: `calc(100dvh - ${mobileBottom + 10}px)`,
                       }
                     : { left: '10px', top: '56px', width: '13rem' }
             }

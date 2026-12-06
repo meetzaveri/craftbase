@@ -121,6 +121,12 @@ import type {
 import { BoardContext, useBoardContext } from './boardContext'
 import { FULL_APP_FEATURES } from '../../embed/embedConfig'
 import { cbStorage } from '../../utils/storage'
+import MobileDeleteButton from '../../components/mobileDeleteButton'
+import {
+    canDeleteSelection,
+    getSelectedElement,
+    DELETE_SELECTED_GROUP_EVENT,
+} from '../../utils/deleteSelection'
 import { isDarkTheme, getThemeRoot } from '../../utils/embedRoot'
 
 // Re-exported so existing importers (`from '.../views/Board/board'`) and the
@@ -1039,6 +1045,24 @@ const BoardViewPage: React.FC<BoardProps> = (props) => {
         })
         stateRefForComponentStore.current = next
         setComponentStore(next)
+    }
+
+    const deleteSelection = (): void => {
+        if (selectedGroup) {
+            window.dispatchEvent(new CustomEvent(DELETE_SELECTED_GROUP_EVENT))
+            return
+        }
+        const element = getSelectedElement(selectedComponent)
+        const id = element?.elementData?.id
+        const two = twoJSInstanceRef.current
+        if (!id || !two) return
+        // Pitfall: blur before removing. A focused node detached mid-update
+        // fires blur handlers that call two.update() re-entrantly.
+        ;(element._renderer?.elem as SVGElement | undefined)?.blur()
+        deleteComponentFromLocalStore(id)
+        two.remove([element])
+        two.update()
+        setSelectedComponent(null)
     }
 
     // Records ADD action, updates store and syncs to DB
@@ -2205,6 +2229,11 @@ const BoardViewPage: React.FC<BoardProps> = (props) => {
                             </button>
                         </div>
                     )}
+                    {!isRubberMode &&
+                        isMobile &&
+                        canDeleteSelection(selectedComponent, selectedGroup) && (
+                            <MobileDeleteButton onDelete={deleteSelection} />
+                        )}
                     {!isRubberMode && isMobile && (
                         <button
                             title="Element properties"

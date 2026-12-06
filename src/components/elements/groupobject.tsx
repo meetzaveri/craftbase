@@ -37,6 +37,7 @@ import {
     focusSvgElement,
 } from '../../utils/canvasUtils'
 import { cbStorage } from '../../utils/storage'
+import { DELETE_SELECTED_GROUP_EVENT } from '../../utils/deleteSelection'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type ElementProps = any
@@ -406,15 +407,17 @@ function GroupedObjectWrapper(props: ElementProps): ReactElement {
         )
     }
 
-    function onKeyDown(evt: KeyboardEvent): void {
-        if (evt.keyCode === 8 || evt.keyCode === 46) {
-            isDeletingRef.current = true
-            setDeleteGroupElements(groupInstance.elementData)
+    function deleteGroup(): void {
+        isDeletingRef.current = true
+        setDeleteGroupElements(groupInstance.elementData)
 
-            if (isInScene(groupInstance)) {
-                two.remove([groupInstance])
-            }
+        if (isInScene(groupInstance)) {
+            two.remove([groupInstance])
         }
+    }
+
+    function onKeyDown(evt: KeyboardEvent): void {
+        if (evt.keyCode === 8 || evt.keyCode === 46) deleteGroup()
     }
 
     const handleOnDeleteGroupElements = (): void => {
@@ -634,6 +637,7 @@ function GroupedObjectWrapper(props: ElementProps): ReactElement {
             groupEl.addEventListener('focus', onFocusHandler)
             groupEl.addEventListener('blur', onBlurHandler)
             groupEl.addEventListener('keydown', onKeyDown)
+            window.addEventListener(DELETE_SELECTED_GROUP_EVENT, deleteGroup)
             focusSvgElement(groupEl)
         }
 
@@ -1115,6 +1119,7 @@ function GroupedObjectWrapper(props: ElementProps): ReactElement {
                 groupEl.removeEventListener('blur', onBlurHandler)
                 groupEl.removeEventListener('keydown', onKeyDown)
             }
+            window.removeEventListener(DELETE_SELECTED_GROUP_EVENT, deleteGroup)
             if (isInScene(group)) {
                 two.remove(group)
             }
