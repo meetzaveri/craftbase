@@ -9,7 +9,8 @@ export default defineConfig({
         host: true,
         port: 5180,
         strictPort: true,
-        allowedHosts: ['10.251.150.95'],
+        allowedHosts: [],
+        // allowedHosts: ['10.94.210.95'],
     },
     test: {
         globals: true,

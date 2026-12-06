@@ -73,6 +73,14 @@ const HOVER_DRAWER_DEFAULT_TOOL: Record<string, string> = {
 // clear of the toolbar.
 const HOVER_DRAWER_BRIDGE_PX = 6
 
+// Tool buttons fade the highlight in but drop it instantly on leave. Tailwind
+// uses the duration of the state being entered, so hover gets 150ms and
+// un-hover gets 0. A symmetric fade kept the tool you just left half-lit while
+// the next one lit up, which read as a delayed flicker.
+const TOOL_TRANSITION = 'transition-colors duration-0 hover:duration-150'
+const TOOL_ACTIVE = 'bg-accent/50 text-ink dark:text-white'
+const TOOL_IDLE = 'text-ink-muted hover:bg-accent/50 hover:text-ink'
+
 const flattenShapesForDesktop = (
     elements: PrimaryElement[]
 ): PrimaryElement[] =>
@@ -277,7 +285,7 @@ const ShapesToolbar = ({ addElement }: ShapesToolbarProps): ReactElement => {
             <div
                 className={`
                     ${btnSize} flex items-center justify-center rounded cursor-pointer
-                    transition-all ease-in-out duration-200 text-ink-muted
+                    ${TOOL_TRANSITION} text-ink-muted
                     ${historyLog.length === 0 ? 'opacity-30 cursor-not-allowed' : 'hover:bg-accent/50 hover:text-ink'}
                 `}
                 onClick={(): void => {
@@ -295,7 +303,7 @@ const ShapesToolbar = ({ addElement }: ShapesToolbarProps): ReactElement => {
             <div
                 className={`
                     ${btnSize} flex items-center justify-center rounded cursor-pointer
-                    transition-all ease-in-out duration-200 text-ink-muted
+                    ${TOOL_TRANSITION} text-ink-muted
                     ${bucketLog.length === 0 ? 'opacity-30 cursor-not-allowed' : 'hover:bg-accent/50 hover:text-ink'}
                 `}
                 onClick={(): void => {
@@ -350,12 +358,8 @@ const ShapesToolbar = ({ addElement }: ShapesToolbarProps): ReactElement => {
                             <div
                                 className={`
                                 ${btnSize} flex items-center justify-center rounded cursor-pointer
-                                transition-all ease-in-out duration-200
-                                ${
-                                    isActive
-                                        ? 'bg-accent/50 text-ink dark:bg-accent/50/30 dark:text-white'
-                                        : 'text-ink-muted hover:bg-accent/50 dark:hover:bg-accent/50/30 hover:text-ink'
-                                }
+                                ${TOOL_TRANSITION}
+                                ${isActive ? TOOL_ACTIVE : TOOL_IDLE}
                             `}
                                 onMouseEnter={(e): void => {
                                     if (isMobile) return
@@ -504,12 +508,8 @@ const ShapesToolbar = ({ addElement }: ShapesToolbarProps): ReactElement => {
                                         aria-label={`Eraser size: `}
                                         className={`
                                         ${btnSize} flex items-center justify-center rounded cursor-pointer
-                                        transition-all ease-in-out duration-200
-                                        ${
-                                            isActive
-                                                ? 'bg-accent/50 text-ink dark:bg-accent/50/30 dark:text-white'
-                                                : 'text-ink-muted hover:bg-accent/50 dark:hover:bg-accent/50/30 hover:text-ink'
-                                        }
+                                        ${TOOL_TRANSITION}
+                                        ${isActive ? TOOL_ACTIVE : TOOL_IDLE}
                                     `}
                                         onClick={(): void =>
                                             setEraserSizeInBoard(size)
@@ -583,12 +583,8 @@ const ShapesToolbar = ({ addElement }: ShapesToolbarProps): ReactElement => {
                                     <div
                                         className={`
                                     ${btnSize} flex items-center justify-center rounded cursor-pointer
-                                    transition-all ease-in-out duration-200
-                                    ${
-                                        isActive
-                                            ? 'bg-accent/50 text-ink dark:bg-accent/50/30 dark:text-white'
-                                            : 'text-ink-muted hover:bg-accent/50 dark:hover:bg-accent/50/30 hover:text-ink'
-                                    }
+                                    ${TOOL_TRANSITION}
+                                    ${isActive ? TOOL_ACTIVE : TOOL_IDLE}
                                 `}
                                         onClick={(): void => {
                                             addElement(item.elementName)
@@ -717,12 +713,8 @@ const ShapesToolbar = ({ addElement }: ShapesToolbarProps): ReactElement => {
                                     aria-label={`Eraser size: `}
                                     className={`
                                     ${btnSize} flex items-center justify-center rounded cursor-pointer
-                                    transition-all ease-in-out duration-200
-                                    ${
-                                        isActive
-                                            ? 'bg-accent/50 text-ink dark:bg-accent/50/30 dark:text-white'
-                                            : 'text-ink-muted hover:bg-accent/50 dark:hover:bg-accent/50/30 hover:text-ink'
-                                    }
+                                    ${TOOL_TRANSITION}
+                                    ${isActive ? TOOL_ACTIVE : TOOL_IDLE}
                                 `}
                                     onClick={(): void =>
                                         setEraserSizeInBoard(size)

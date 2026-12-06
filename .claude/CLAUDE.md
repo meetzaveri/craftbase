@@ -12,7 +12,7 @@
 - Only use absolute positioning when necessary. Opt for responsive and well structured layouts that use flexbox and grid by default
 - Refactor code as you go to keep code clean
 - Keep file sizes small and put helper functions and components in their own files.
-- If you are changing DB table schema/ column types or such types in /schema folder like component or legend preset, always confirm with the actual developer/user before making any change.
+- Restrict use of comments wherever possible unless really needed. Like pitfalls/caveat are some exceptions.
 - If you are stuck in making architecture decision or code configuration changes, please push back and ask me.
 
 # Craftbase as an npm package (`<Craftbase />`)
